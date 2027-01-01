@@ -1,5 +1,15 @@
 [
   {
+    "id": "1996-renault-sport-spider-add-on",
+    "name": "1996 Renault Sport Spider [Add-On]",
+    "desc": "Adds the 1996 Renault Sport Spider as a standalone add-on vehicle in The Crew 2",
+    "url": "https://github.com/DeathSocietyTEAM/DeathSocietyTEAM.github.io/releases/download/1996-renault-sport-spider-add-on-20270101-194748/RenaultSportSpider.PitCrew.zip",
+    "page": "",
+    "pitcrew": true,
+    "modworkshop": "",
+    "cover": "covers/1996-renault-sport-spider-add-on-20270101-194748.jpg"
+  },
+  {
     "id": "plate-resolved-mod",
     "name": "Plate Resolved Mod",
     "desc": "Real licence plates for every car and bike, plus an app to make your own.",
