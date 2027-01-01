@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https: data: blob:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Free mods for The Crew 2 on PC by DeathSocietyTEAM.">
+<meta name="color-scheme" content="dark">
+<title>DeathSocietyTEAM mods</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>DeathSocietyTEAM</h1>
+  <div id="bar" hidden><button id="add" type="button" aria-label="Add a mod" title="Add a mod">+</button><button id="out" type="button" class="quiet">Sign out</button></div>
+</header>
+<main id="mods" aria-live="polite"></main>
+<footer>Mods for The Crew 2 on PC. Play in offline mode only. Fan made, not by Ubisoft.</footer>
+
+<dialog id="login"><form>
+  <h2>Admin sign in</h2>
+  <p>Paste your GitHub key for this site. GitHub checks it, and only a key from DeathSocietyTEAM can change anything.</p>
+  <label>Key <input id="key" type="password" autocomplete="current-password" required></label>
+  <label class="tick"><input id="stay" type="checkbox" checked> Stay signed in on this PC</label>
+  <p><a id="newkey" target="_blank" rel="noopener">Make a key on GitHub</a></p>
+  <p class="msg" role="status"></p>
+  <div class="row"><button>Sign in</button><button type="button" class="quiet close">Cancel</button></div>
+</form></dialog>
+
+<dialog id="edit"><form>
+  <h2></h2>
+  <label>Name <input id="name" maxlength="60" required></label>
+  <label>Short description <textarea id="desc" maxlength="160" rows="2" required></textarea></label>
+  <label>Cover picture <input id="cover" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+  <label>Mod zip <input id="file" type="file" accept=".zip"></label>
+  <label>or a download link <input id="url" type="url" placeholder="https://"></label>
+  <label>How to install page, if it has one <input id="page" type="url" placeholder="https://"></label>
+  <label class="tick"><input id="pit" type="checkbox"> Show the Add to PitCrew button</label>
+  <label id="mwsrow">ModWorkshop file number, for one-click install <input id="mws" inputmode="numeric" pattern="[0-9]*" placeholder="Leave empty if it isn't there"></label>
+  <progress max="1" value="0" hidden></progress>
+  <p class="msg" role="status"></p>
+  <div class="row"><button>Save</button><button type="button" class="quiet close">Cancel</button><button type="button" class="quiet" id="del">Remove from site</button></div>
+</form></dialog>
+
+<dialog id="tip"><form>
+  <h2>Add to PitCrew</h2>
+  <p id="tiptext"></p>
+  <p><a href="https://github.com/Telonof/PitCrew/releases/latest" target="_blank" rel="noopener">Get PitCrew</a></p>
+  <div class="row"><button type="button" class="close">OK</button></div>
+</form></dialog>
+</body>
+</html>
