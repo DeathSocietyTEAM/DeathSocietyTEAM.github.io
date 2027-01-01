@@ -1,0 +1,32 @@
+# Joins a zip that the admin page sent in parts and publishes it as a release.
+name: Publish uploaded zip
+on:
+  push:
+    branches: ['upload/**']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - name: Join and publish
+        run: |
+          set -euo pipefail
+          git clone -q --depth 1 --branch "$BRANCH" "https://github.com/$REPO.git" work
+          cd work/incoming
+          tag=$(jq -r .tag info.json); file=$(jq -r .file info.json)
+          title=$(jq -r .title info.json); size=$(jq -r .size info.json)
+          [[ "$tag" =~ ^[a-z0-9-]+$ && "$BRANCH" == "upload/$tag" ]]
+          [[ "$file" =~ ^[A-Za-z0-9_][A-Za-z0-9_.-]*\.zip$ ]]
+          cat part-* > "$file"
+          [[ "$(stat -c %s "$file")" == "$size" ]]
+          unzip -tq "$file"
+          gh release create "$tag" "$file" --repo "$REPO" --target main --title "$title" --notes "Download for the mod site."
+      - name: Clean up
+        if: always()
+        run: gh api -X DELETE "repos/$REPO/git/refs/heads/$BRANCH"
